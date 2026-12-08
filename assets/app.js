@@ -72,7 +72,7 @@
     return h + " h " + String(m).padStart(2, "0");
   }
   function fmtHours(h) { return (Math.round(h * 10) / 10).toFixed(1) + " h"; }
-  function timeStrToMin(t) { // "8:48" or "1:31" -> minutes
+  function timeStrToMin(t) { // "h:mm" -> minutes
     var p = String(t).split(":");
     return (+p[0]) * 60 + (+p[1] || 0);
   }

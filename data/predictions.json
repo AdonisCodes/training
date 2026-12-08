@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-10",
+  "updated": "2026-12-08",
   "timezone": "Africa/Johannesburg",
   "goal_race": "IRONMAN 70.3 Durban",
   "goal_race_date": "2027-06-06",
@@ -36,92 +36,98 @@
         "kg": 60.0
       }
     ],
-    "notes": "Steady loss from 78 kg on 9 Nov 2026 to 60 kg on Sunday 2 May 2027 (3 weeks before the 23 May taper), then hold 60 kg through race day. This is the current target; an earlier plan aimed at 70 kg by 31 May and is no longer the target."
+    "notes": "Steady loss from 78 kg on 9 Nov 2026 to 60 kg on Sunday 2 May 2027 (3 weeks before the 23 May taper), then hold 60 kg through race day. This is the plan to show on the site. A separate Monday email pipeline still models 70 kg by 31 May until it is switched; do not present 70 kg as the current target."
   },
-  "baselines_as_of": "2026-11-09",
+  "baselines_as_of": "2026-12-08",
   "baselines": {
-    "easy_run_pace_per_km": "11:43",
-    "easy_run_source": "Median of 14 runs in the last 28 days.",
-    "bike_start_kmh_fair": 17.49,
-    "bike_start_kmh_official": 15.16,
-    "bike_notes": "Use 17.49 km/h as the primary bike starting point (outdoor average excluding a 24 Oct ride at 10.6 km/h). The official last-28-day distance-weighted baseline is 15.16 km/h (n=7), pulled down by that ride. Do not use indoor/virtual trainer speed as the outdoor race baseline, and do not use a 20 km/h claim as the race start.",
-    "swim_notes": "Baseline is only 2 pool swims, including wall rests: 603 m in 40.8 min and 558 m in 40.7 min, raw about 7:01/100 m. Projected race swim paces below already include a race adjustment. Weight does not change the swim projection."
+    "easy_run_pace_per_km": "11:32",
+    "easy_run_source": "Median of 11 Strava runs from 11 Nov to 8 Dec 2026 (runs under 1 km, runs with no recorded distance and exact duplicates left out; almost all are treadmill runs). The median is pulled slower by short walk-heavy top-up runs; the two most recent 90 min runs were 10:24/km (1 Dec) and 10:15/km (8 Dec).",
+    "bike_start_kmh_fair": 20.0,
+    "bike_start_kmh_official": 21.92,
+    "bike_notes": "Official baseline = distance-weighted average of the 6 outdoor rides in the last 28 days (123.6 km): 21.92 km/h. Those rides were ridden hard (average HR about 168 bpm, range 159-177, i.e. Zone 3-4, not Zone 2; the two newest, 5 and 6 Dec, were 167 and 159), so 21.92 km/h overstates a Zone 2 race-start speed. The fair start used as the primary figure is 20.0 km/h: about 9% below the measured speed, roughly what a drop from Z3-Z4 effort to Z2 effort gives if speed scales with power^(1/3) and power falls 25-30%, and the same easy-ride speed the plan assumes for the Saturday rides. This 20.0 is an estimate, not a measured Z2 outdoor speed; a steady Z2 outdoor ride will replace it. Indoor/virtual trainer speed is not used for the outdoor race baseline.",
+    "swim_notes": "Baseline is 3 pool swims in the last 28 days, including wall rests: 1,030 m in 63.2 min (21 Nov), 756 m in 49.5 min (26 Nov sprint test, wall-hold turns, no push-off) and 603 m in 46.3 min (6 Dec); 2,389.5 m in 159.0 min, raw 6:39/100 m (the 10 Nov baseline was 7:01/100 m from 2 swims). A 72 m stub (15 Nov) and an open-water swim with no recorded distance (22 Nov) are left out. The 21 Nov swim is treated as a pool swim. Race swim paces below are the baseline scaled by the fitness curve only; no extra race adjustment is applied. Weight does not change the swim projection."
   },
   "model_notes": [
-    "Fitness curve is an assumption, not a specific study: central 6.5%/month for the first 3 months, easing to 1.5% by 1 Apr 2027; optimistic 8%→2%; conservative 3%→1%.",
+    "Fitness curve is an assumption, not a specific study: central 6.5%/month for the first 3 months, easing to 1.5% by 1 Apr 2027; optimistic 8%\u21922%; conservative 3%\u21921%. The monthly rates stay tied to their calendar dates (curve start 9 Nov 2026), but this update applies improvement only from 8 Dec 2026, because the baselines are now measured on 8 Dec and already include the gains since 9 Nov (otherwise those gains would be counted twice).",
     "Bike speed scales about with power^(1/3).",
-    "Weight effect rule of thumb: run ~1% faster pace per 1% body mass lost; bike (flat) ~0.2% per 1% lost; swim no weight effect.",
-    "Off-the-bike half = easy pace × 1.05 / 1.08 / 1.12 (opt / central / cons).",
+    "Weight effect rule of thumb: run ~1% faster pace per 1% body mass lost; bike (flat) ~0.2% per 1% lost; swim no weight effect. Weight loss is counted from the planned weight on 8 Dec 2026 (about 75.0 kg on the straight line from 78 kg on 9 Nov to 60 kg on 2 May), because the baselines already reflect weight lost so far; no measured weight is used.",
+    "Off-the-bike half = easy pace \u00d7 1.05 / 1.08 / 1.12 (opt / central / cons).",
     "Transitions 10 / 12 / 15 min.",
     "Cutoffs: swim 1.9 km in 1h10; usual swim+T1+bike ~5h30; finish 8h30.",
-    "Primary displayed scenario is 60 kg on 2 May 2027 + fairer bike start 17.49 km/h."
+    "Primary displayed scenario is 60 kg on 2 May 2027 + fair bike start 20.0 km/h (Zone 2 estimate; the measured outdoor rides averaged 21.92 km/h but at Zone 3-4 effort)."
   ],
   "scenarios": {
-    "primary_60kg_bike_17_49": {
-      "label": "60 kg, bike start 17.5 km/h",
+    "primary_60kg_bike_20_0": {
+      "label": "60 kg, bike start 20.0 km/h",
       "is_primary": true,
       "june": {
         "opt": {
-          "easy_pace": "6:09",
-          "off_bike_pace": "6:27",
-          "off_bike_half": "2:16",
-          "bike_kmh": 20.8,
-          "bike_time": "4:20",
-          "swim_per_100": "4:47",
-          "swim_time": "1:31",
-          "swim_bike": "5:56",
-          "total": "8:17"
+          "easy_pace": "6:49",
+          "off_bike_pace": "7:09",
+          "off_bike_half": "2:31",
+          "bike_kmh": 23.0,
+          "bike_time": "3:55",
+          "swim_per_100": "4:55",
+          "swim_time": "1:33",
+          "swim_bike": "5:33",
+          "total": "8:09"
         },
         "central": {
-          "easy_pace": "6:38",
-          "off_bike_pace": "7:10",
-          "off_bike_half": "2:31",
-          "bike_kmh": 20.3,
-          "bike_time": "4:27",
-          "swim_per_100": "5:11",
-          "swim_time": "1:38",
-          "swim_bike": "6:11",
-          "total": "8:48"
+          "easy_pace": "7:15",
+          "off_bike_pace": "7:50",
+          "off_bike_half": "2:45",
+          "bike_kmh": 22.5,
+          "bike_time": "4:00",
+          "swim_per_100": "5:14",
+          "swim_time": "1:39",
+          "swim_bike": "5:45",
+          "total": "8:36"
         },
         "cons": {
-          "easy_pace": "7:46",
-          "off_bike_pace": "8:42",
-          "off_bike_half": "3:04",
-          "bike_kmh": 19.2,
-          "bike_time": "4:41",
-          "swim_per_100": "6:03",
-          "swim_time": "1:55",
-          "swim_bike": "6:44",
-          "total": "9:55"
+          "easy_pace": "8:12",
+          "off_bike_pace": "9:11",
+          "off_bike_half": "3:14",
+          "bike_kmh": 21.6,
+          "bike_time": "4:10",
+          "swim_per_100": "5:55",
+          "swim_time": "1:52",
+          "swim_bike": "6:09",
+          "total": "9:30"
         }
       }
     },
-    "weight_only_60kg_bike_15_16": {
-      "label": "60 kg, official bike start 15.16 km/h",
+    "weight_only_60kg_bike_21_92": {
+      "label": "60 kg, measured outdoor bike start 21.92 km/h (Z3-Z4 effort)",
       "is_primary": false,
       "june": {
         "opt": {
-          "total": "8:57",
-          "bike_kmh": 18.0,
-          "bike_time": "5:00"
+          "total": "7:49",
+          "bike_kmh": 25.2,
+          "bike_time": "3:34",
+          "swim_bike": "5:13"
         },
         "central": {
-          "total": "9:29",
-          "bike_kmh": 17.6,
-          "bike_time": "5:08"
+          "total": "8:15",
+          "bike_kmh": 24.7,
+          "bike_time": "3:39",
+          "swim_bike": "5:24"
         },
         "cons": {
-          "total": "10:38",
-          "bike_kmh": 16.7,
-          "bike_time": "5:24"
+          "total": "9:09",
+          "bike_kmh": 23.7,
+          "bike_time": "3:48",
+          "swim_bike": "5:47"
         }
       },
-      "notes": "Same 60 kg weight plan, but starting from the official 15.16 km/h outdoor baseline. Swim times match the primary scenario."
+      "notes": "Same 60 kg weight plan, but starting from the measured last-28-day outdoor average of 21.92 km/h, which was ridden at Zone 3-4 effort (average HR about 168 bpm) and so likely overstates a Zone 2 race-start speed. Run and swim times match the primary scenario."
     }
   },
   "honesty": [
-    "Even the optimistic primary total (8:17) has a swim of 1:31, which is still over the 1h10 swim cutoff.",
-    "The central total (8:48) is still over the 8h30 finish cutoff, and the optimistic swim+bike (5:56) is still over the usual ~5h30 cutoff.",
-    "Durban is currently aimed at a first finish and the cutoffs, not a 6:30 target."
+    "Even the optimistic primary total (8:09) has a swim of 1:33, which is still over the 1h10 swim cutoff; the central swim is 1:39.",
+    "The central total (8:36) is over the 8h30 finish cutoff, and the central swim+T1+bike (5:45) and even the optimistic one (5:33) are over the usual ~5h30 cutoff. Only the optimistic total (8:09) is under 8h30, and it still fails the swim cutoff.",
+    "Durban is currently aimed at a first finish and the cutoffs, not a 6:30 target. The swim is the limiting factor.",
+    "The bike start of 20.0 km/h is an estimate: the measured outdoor rides (21.92 km/h) were at Zone 3-4 effort, and no steady Zone 2 outdoor ride has been measured yet. The comparison scenario shows the effect.",
+    "The easy run pace uses only 11 runs of 1 km or more; 5 recent runs with no recorded distance (including longer ones on 11-13 Nov) and two sub-1 km stubs are left out. The swim baseline is only 3 pool swims.",
+    "Do not invent measured body-fat, Whoop recovery, or completed-workout checkmarks unless those data files are supplied."
   ]
 }
