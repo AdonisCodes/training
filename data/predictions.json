@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-10",
   "timezone": "Africa/Johannesburg",
   "goal_race": "IRONMAN 70.3 Durban",
   "goal_race_date": "2027-06-06",
@@ -38,10 +38,11 @@
     ],
     "notes": "Steady loss from 78 kg on 9 Nov 2026 to 60 kg on Sunday 2 May 2027 (3 weeks before the 23 May taper), then hold 60 kg through race day. This is the plan to show on the site. A separate Monday email pipeline still models 70 kg by 31 May until it is switched; do not present 70 kg as the current target."
   },
-  "baselines_as_of": "2026-12-08",
+  "baselines_as_of": "2026-12-10",
   "baselines": {
-    "easy_run_pace_per_km": "11:32",
-    "easy_run_source": "Median of 11 Strava runs from 11 Nov to 8 Dec 2026 (runs under 1 km, runs with no recorded distance and exact duplicates left out; almost all are treadmill runs). The median is pulled slower by short walk-heavy top-up runs; the two most recent 90 min runs were 10:24/km (1 Dec) and 10:15/km (8 Dec).",
+    "easy_run_pace_per_km": "11:16",
+    "easy_run_source": "Median of the 6 FRESH Strava runs of 1 km or more from 11 Nov to 10 Dec 2026 (no new runs after 8 Dec): 10:15, 10:56, 11:00, 11:32, 13:39 and 14:26 /km. 'Fresh' means the run did not start within 20 minutes of a ride ending, so runs done straight after a bike (11:52 on 27 Nov, 12:13 on 18 Nov, 12:46 on 25 Nov, 9:49 on 26 Nov, 10:24 on 1 Dec) are left out; the earlier 11:32 baseline included them, which counted the off-the-bike slowdown twice. Runs with no recorded distance and runs under 1 km are skipped; almost all are treadmill runs. The median is still pulled slower by two short walk-heavy runs (13:39 and 14:26); the three clean 60-90 min fresh runs were 11:00, 10:56 and 10:15.",
+    "brick_method": "Off-the-bike factor from Simon's real brick runs (Strava, 29 Sep to 10 Dec 2026). Run and ride pairs were matched when one ended within 20 minutes of the other starting, using start time plus elapsed time: 8 pairs (5 runs straight after a ride, 3 runs before a ride). Run pace was compared with fresh-run pace at the same heart rate (fresh runs at 125-135 bpm, about -10 s/km per bpm). Usable post-ride runs: 30 min ride +0% (-5.5%, noise), 61 min Z3-effort ride +19.5% (but only a 20 min run), 95 min ride +10.9% (+8.6% with the alternative fit). The 26 Nov sprint-tri run (9:49 at 149 bpm) and the 27 Nov 20 min run (113 bpm) fall outside the heart-rate range of the fresh runs and are not quantified. Factors used for the 90 km / ~4 h race ride: optimistic 1.11 = the 95 min result held flat; central 1.15 = average of the 61 and 95 min results (15.2%); conservative 1.20 = the 95 min result scaled to 4 h with a log-of-ride-time curve (x1.8, giving 19.6%). The step from 95 min to 4 h is an extrapolation, and only two post-ride runs of 60+ min exist, so treat the spread as wide. Replaces the earlier flat 1.05 / 1.08 / 1.12.",
     "bike_start_kmh_fair": 20.0,
     "bike_start_kmh_official": 21.92,
     "bike_notes": "Official baseline = distance-weighted average of the 6 outdoor rides in the last 28 days (123.6 km): 21.92 km/h. Those rides were ridden hard (average HR about 168 bpm, range 159-177, i.e. Zone 3-4, not Zone 2; the two newest, 5 and 6 Dec, were 167 and 159), so 21.92 km/h overstates a Zone 2 race-start speed. The fair start used as the primary figure is 20.0 km/h: about 9% below the measured speed, roughly what a drop from Z3-Z4 effort to Z2 effort gives if speed scales with power^(1/3) and power falls 25-30%, and the same easy-ride speed the plan assumes for the Saturday rides. This 20.0 is an estimate, not a measured Z2 outdoor speed; a steady Z2 outdoor ride will replace it. Indoor/virtual trainer speed is not used for the outdoor race baseline.",
@@ -51,7 +52,7 @@
     "Fitness curve is an assumption, not a specific study: central 6.5%/month for the first 3 months, easing to 1.5% by 1 Apr 2027; optimistic 8%\u21922%; conservative 3%\u21921%. The monthly rates stay tied to their calendar dates (curve start 9 Nov 2026), but this update applies improvement only from 8 Dec 2026, because the baselines are now measured on 8 Dec and already include the gains since 9 Nov (otherwise those gains would be counted twice).",
     "Bike speed scales about with power^(1/3).",
     "Weight effect rule of thumb: run ~1% faster pace per 1% body mass lost; bike (flat) ~0.2% per 1% lost; swim no weight effect. Weight loss is counted from the planned weight on 8 Dec 2026 (about 75.0 kg on the straight line from 78 kg on 9 Nov to 60 kg on 2 May), because the baselines already reflect weight lost so far; no measured weight is used.",
-    "Off-the-bike half = easy pace \u00d7 1.05 / 1.08 / 1.12 (opt / central / cons).",
+    "Off-the-bike half = fresh easy pace x 1.11 / 1.15 / 1.20 (opt / central / cons). The factors come from Simon's own run-after-bike sessions (see baselines.brick_method): 95 min ride +10.9%, 61 min ride +19.5%, 30 min ride about 0%, extrapolated to the ~4 h race ride. The fresh easy pace excludes runs done straight after a ride, so the brick slowdown is applied once only.",
     "Transitions 10 / 12 / 15 min.",
     "Cutoffs: swim 1.9 km in 1h10; usual swim+T1+bike ~5h30; finish 8h30.",
     "Primary displayed scenario is 60 kg on 2 May 2027 + fair bike start 20.0 km/h (Zone 2 estimate; the measured outdoor rides averaged 21.92 km/h but at Zone 3-4 effort)."
@@ -62,37 +63,37 @@
       "is_primary": true,
       "june": {
         "opt": {
-          "easy_pace": "6:49",
-          "off_bike_pace": "7:09",
-          "off_bike_half": "2:31",
+          "easy_pace": "6:40",
+          "off_bike_pace": "7:24",
+          "off_bike_half": "2:36",
           "bike_kmh": 23.0,
           "bike_time": "3:55",
           "swim_per_100": "4:55",
           "swim_time": "1:33",
           "swim_bike": "5:33",
-          "total": "8:09"
+          "total": "8:14"
         },
         "central": {
-          "easy_pace": "7:15",
-          "off_bike_pace": "7:50",
-          "off_bike_half": "2:45",
+          "easy_pace": "7:05",
+          "off_bike_pace": "8:09",
+          "off_bike_half": "2:52",
           "bike_kmh": 22.5,
           "bike_time": "4:00",
           "swim_per_100": "5:14",
           "swim_time": "1:39",
           "swim_bike": "5:45",
-          "total": "8:36"
+          "total": "8:43"
         },
         "cons": {
-          "easy_pace": "8:12",
-          "off_bike_pace": "9:11",
-          "off_bike_half": "3:14",
+          "easy_pace": "8:00",
+          "off_bike_pace": "9:36",
+          "off_bike_half": "3:23",
           "bike_kmh": 21.6,
           "bike_time": "4:10",
           "swim_per_100": "5:55",
           "swim_time": "1:52",
           "swim_bike": "6:09",
-          "total": "9:30"
+          "total": "9:40"
         }
       }
     },
@@ -101,19 +102,19 @@
       "is_primary": false,
       "june": {
         "opt": {
-          "total": "7:49",
+          "total": "7:54",
           "bike_kmh": 25.2,
           "bike_time": "3:34",
           "swim_bike": "5:13"
         },
         "central": {
-          "total": "8:15",
+          "total": "8:22",
           "bike_kmh": 24.7,
           "bike_time": "3:39",
           "swim_bike": "5:24"
         },
         "cons": {
-          "total": "9:09",
+          "total": "9:18",
           "bike_kmh": 23.7,
           "bike_time": "3:48",
           "swim_bike": "5:47"
@@ -123,11 +124,12 @@
     }
   },
   "honesty": [
-    "Even the optimistic primary total (8:09) has a swim of 1:33, which is still over the 1h10 swim cutoff; the central swim is 1:39.",
-    "The central total (8:36) is over the 8h30 finish cutoff, and the central swim+T1+bike (5:45) and even the optimistic one (5:33) are over the usual ~5h30 cutoff. Only the optimistic total (8:09) is under 8h30, and it still fails the swim cutoff.",
+    "Even the optimistic primary total (8:14) has a swim of 1:33, which is still over the 1h10 swim cutoff; the central swim is 1:39.",
+    "The central total (8:43) is over the 8h30 finish cutoff, and the central swim+T1+bike (5:45) and even the optimistic one (5:33) are over the usual ~5h30 cutoff. Only the optimistic total (8:14) is under 8h30, and it still fails the swim cutoff.",
     "Durban is currently aimed at a first finish and the cutoffs, not a 6:30 target. The swim is the limiting factor.",
     "The bike start of 20.0 km/h is an estimate: the measured outdoor rides (21.92 km/h) were at Zone 3-4 effort, and no steady Zone 2 outdoor ride has been measured yet. The comparison scenario shows the effect.",
-    "The easy run pace uses only 11 runs of 1 km or more; 5 recent runs with no recorded distance (including longer ones on 11-13 Nov) and two sub-1 km stubs are left out. The swim baseline is only 3 pool swims.",
+    "The easy run pace uses only 6 fresh runs of 1 km or more (11 Nov to 10 Dec); runs with no recorded distance and runs straight after a ride are left out. The swim baseline is only 3 pool swims.",
+    "Brick factors rest on only two post-ride runs of 60 min or more (one of them just 20 min long), with heart-rate normalisation against 6 fresh runs; the extrapolation from 95 min to a 4 h ride is an assumption, not a measurement. Most runs are treadmill runs, and the easy pace still includes two walk-heavy short runs.",
     "Do not invent measured body-fat, Whoop recovery, or completed-workout checkmarks unless those data files are supplied."
   ]
 }
