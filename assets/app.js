@@ -310,6 +310,7 @@
     opts = opts || {};
     var meta = [fmtDur(s.duration_min)];
     if (s.distance_km != null) meta.push(s.distance_km + " km");
+    if (s.room_temp_c) meta.push("\ud83c\udf21\ufe0f " + s.room_temp_c + "\u00b0C room");
     var h = '<div class="session">' +
       '<div class="session-top">' + sportBadge(s.sport) +
       '<span class="session-title">' + esc(s.title) + "</span>" +
