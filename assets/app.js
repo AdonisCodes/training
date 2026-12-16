@@ -195,7 +195,7 @@
 
   /* ---------- tabs ---------- */
 
-  var TABS = ["overview", "plan", "phases", "races", "predictions", "gym"];
+  var TABS = ["overview", "plan", "phases", "races", "predictions"];
   var chartsDone = { hours: false, weight: false };
   function showTab() {
     var tab = (location.hash || "#overview").slice(1).split("?")[0];
@@ -791,36 +791,6 @@
     });
   }
 
-  /* ----- gym ----- */
-
-  function renderGym() {
-    var G = DATA.gym;
-    var box = document.getElementById("gym-body");
-    var h = '<div class="card"><h2>Gym log</h2>' +
-      '<p class="muted">' + esc(G.schedule_note || "") + "</p>" +
-      '<p class="muted">Each logged session records, per exercise: <strong>weight (kg)</strong>, <strong>reps</strong>, <strong>sets</strong> and <strong>RIR</strong> (reps in reserve). Entries appear here only once Simon logs them \u2014 nothing on this page is estimated.</p></div>';
-
-    if (!G.sessions || !G.sessions.length) {
-      h += '<div class="card"><div class="empty-state"><div class="big">Not logged yet</div>' +
-        "<p>No gym sessions have been logged so far. Once logging starts, each session will appear below in this format:</p></div>" +
-        '<div class="table-wrap" style="margin-top:12px"><table><thead><tr>' +
-        "<th>Exercise</th><th class=\"num\">Weight (kg)</th><th class=\"num\">Reps</th><th class=\"num\">Sets</th><th class=\"num\">RIR</th>" +
-        '</tr></thead><tbody><tr><td colspan="5" class="muted" style="text-align:center">\u2014 no entries yet \u2014</td></tr></tbody></table></div></div>';
-    } else {
-      G.sessions.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).forEach(function (s) {
-        h += '<div class="card" style="margin-top:12px"><h3>' + fmtDate(s.date, { weekday: true }) +
-          (s.day ? " \u00b7 Gym " + esc(s.day) : "") + "</h3>" +
-          '<div class="table-wrap"><table><thead><tr><th>Exercise</th><th class="num">Weight (kg)</th><th class="num">Reps</th><th class="num">Sets</th><th class="num">RIR</th></tr></thead><tbody>';
-        (s.entries || []).forEach(function (e) {
-          h += "<tr><td>" + esc(e.exercise) + '</td><td class="num">' + esc(e.weight_kg) + '</td><td class="num">' +
-            esc(e.reps) + '</td><td class="num">' + esc(e.sets) + '</td><td class="num">' + esc(e.rir) + "</td></tr>";
-        });
-        h += "</tbody></table></div></div>";
-      });
-    }
-    box.innerHTML = h;
-  }
-
   /* ---------- boot ---------- */
 
   function fetchJSON(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(url + ": " + r.status); return r.json(); }); }
@@ -831,15 +801,13 @@
     fetchText("data/sessions.csv"),
     fetchJSON("data/phases.json"),
     fetchJSON("data/races.json"),
-    fetchJSON("data/predictions.json"),
-    fetchJSON("data/gym-log.json")
+    fetchJSON("data/predictions.json")
   ]).then(function (res) {
     DATA.site = res[0];
     DATA.sessions = parseCSV(res[1]);
     DATA.phases = res[2];
     DATA.races = res[3];
     DATA.predictions = res[4];
-    DATA.gym = res[5];
 
     state.todayISO = todayInJohannesburg();
     buildIndexes();
@@ -852,7 +820,6 @@
     renderPhases();
     renderRaces();
     renderPredictions();
-    renderGym();
 
     window.addEventListener("hashchange", showTab);
     showTab();
