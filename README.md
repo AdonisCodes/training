@@ -11,7 +11,6 @@ A static site for Simon Ferns's training plan on the road to **IRONMAN 70.3 Durb
 - **Phases** — the eight training phases with date ranges and notes.
 - **Races & tests** — goal races, training races and solo tests (A-races: Durban 70.3 and the December 2027 marathon).
 - **Predictions** ([#predictions](https://adoniscodes.github.io/training/#predictions)) — the 60 kg weight plan and projected June race splits, including an honest look at the cutoffs. **Updated about once a week** by refreshing `data/predictions.json`.
-- **Gym log** ([#gym](https://adoniscodes.github.io/training/#gym)) — structured by exercise / weight / reps / sets / RIR. Currently empty: gym numbers are only added from Simon's own logged sessions, never estimated.
 
 ## How it works
 
@@ -23,7 +22,6 @@ Plain HTML/CSS/JS (no build step). Chart.js is loaded from a CDN. All content is
 | `data/phases.json` | the phase breakdown |
 | `data/races.json` | races and tests |
 | `data/predictions.json` | the whole Predictions tab (weekly refresh = replace this file) |
-| `data/gym-log.json` | the gym log (`sessions` is empty until real entries are added) |
 | `data/site.json` | title, plan dates, goal races |
 
 To update the site, edit the data files and push to `main` — no HTML changes needed for weekly prediction refreshes.
