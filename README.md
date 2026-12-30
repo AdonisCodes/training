@@ -10,7 +10,7 @@ A static site for Simon Ferns's training plan on the road to **IRONMAN 70.3 Durb
 - **Plan** — every planned session, browsable by week or by month (sport, duration, distance, interval structure).
 - **Phases** — the eight training phases with date ranges and notes.
 - **Races & tests** — goal races, training races and solo tests (A-races: Durban 70.3 and the December 2027 marathon).
-- **Predictions** ([#predictions](https://adoniscodes.github.io/training/#predictions)) — the 60 kg weight plan and projected June race splits, including an honest look at the cutoffs. **Updated about once a week** by refreshing `data/predictions.json`.
+- **Predictions** ([#predictions](https://adoniscodes.github.io/training/#predictions)) — the 60 kg weight plan, projected June race splits, including an honest look at the cutoffs, and an estimated daily calorie-burn chart through 1 Jan 2028. **Updated about once a week** by refreshing `data/predictions.json`. Recompute the calorie chart with `python3 scripts/calorie_projection.py`.
 
 ## How it works
 
@@ -21,8 +21,10 @@ Plain HTML/CSS/JS (no build step). Chart.js is loaded from a CDN. All content is
 | `data/sessions.csv` | the full session plan (weeks, months, hours charts) |
 | `data/phases.json` | the phase breakdown |
 | `data/races.json` | races and tests |
-| `data/predictions.json` | the whole Predictions tab (weekly refresh = replace this file) |
+| `data/predictions.json` | race-day predictions on the Predictions tab (weekly refresh = replace this file) |
+| `data/calorie_projection.json` | estimated daily calorie-burn chart on the Predictions tab |
 | `data/site.json` | title, plan dates, goal races |
+| `scripts/calorie_projection.py` | rebuilds `data/calorie_projection.json` from `data/sessions.csv` |
 
 To update the site, edit the data files and push to `main` — no HTML changes needed for weekly prediction refreshes.
 

@@ -1,0 +1,807 @@
+{
+  "updated": "2026-12-30",
+  "timezone": "Africa/Johannesburg",
+  "unit": "kcal/day",
+  "averaging": "weekly",
+  "chart_start": "2026-12-30",
+  "chart_end": "2028-01-01",
+  "anchor": {
+    "week_start": "2026-12-28",
+    "week_end": "2027-01-03",
+    "kcal_per_day": 3000,
+    "source": "MacroFactor current average daily intake/expenditure, treated as current average total daily burn"
+  },
+  "baseline_kcal_per_day": 1703,
+  "markers": [
+    {
+      "id": "today",
+      "date": "2026-12-30",
+      "week_start": "2026-12-28",
+      "label": "Today"
+    },
+    {
+      "id": "durban",
+      "date": "2027-06-06",
+      "week_start": "2027-05-31",
+      "label": "Durban 70.3"
+    }
+  ],
+  "checkpoints": {
+    "today": {
+      "week_start": "2026-12-28",
+      "low": 3000,
+      "central": 3000,
+      "high": 3000,
+      "hours_total": 21.15
+    },
+    "durban_week": {
+      "week_start": "2027-05-31",
+      "low": 2638,
+      "central": 2705,
+      "high": 2748,
+      "hours_total": 13.1
+    },
+    "end_2027": {
+      "week_start": "2027-12-27",
+      "low": 2587,
+      "central": 2691,
+      "high": 2766,
+      "hours_total": 11.1
+    }
+  },
+  "weeks": [
+    {
+      "week_start": "2026-12-28",
+      "eval_date": "2026-12-30",
+      "minutes": {
+        "Swim": 190.0,
+        "Bike": 494.0,
+        "Run": 375.0,
+        "Gym": 210.0
+      },
+      "hours_total": 21.15,
+      "low": 3000,
+      "central": 3000,
+      "high": 3000
+    },
+    {
+      "week_start": "2027-01-04",
+      "eval_date": "2027-01-06",
+      "minutes": {
+        "Swim": 190.0,
+        "Bike": 434.0,
+        "Run": 375.0,
+        "Gym": 210.0
+      },
+      "hours_total": 20.15,
+      "low": 2947,
+      "central": 2950,
+      "high": 2952
+    },
+    {
+      "week_start": "2027-01-11",
+      "eval_date": "2027-01-13",
+      "minutes": {
+        "Swim": 222.0,
+        "Bike": 445.0,
+        "Run": 340.0,
+        "Gym": 210.0
+      },
+      "hours_total": 20.28,
+      "low": 2948,
+      "central": 2954,
+      "high": 2958
+    },
+    {
+      "week_start": "2027-01-18",
+      "eval_date": "2027-01-20",
+      "minutes": {
+        "Swim": 190.0,
+        "Bike": 450.0,
+        "Run": 285.0,
+        "Gym": 210.0
+      },
+      "hours_total": 18.92,
+      "low": 2847,
+      "central": 2856,
+      "high": 2861
+    },
+    {
+      "week_start": "2027-01-25",
+      "eval_date": "2027-01-27",
+      "minutes": {
+        "Swim": 168.0,
+        "Bike": 513.0,
+        "Run": 338.0,
+        "Gym": 150.0
+      },
+      "hours_total": 19.48,
+      "low": 2923,
+      "central": 2936,
+      "high": 2944
+    },
+    {
+      "week_start": "2027-02-01",
+      "eval_date": "2027-02-03",
+      "minutes": {
+        "Swim": 190.0,
+        "Bike": 521.0,
+        "Run": 375.0,
+        "Gym": 210.0
+      },
+      "hours_total": 21.6,
+      "low": 3043,
+      "central": 3062,
+      "high": 3073
+    },
+    {
+      "week_start": "2027-02-08",
+      "eval_date": "2027-02-10",
+      "minutes": {
+        "Swim": 230.0,
+        "Bike": 467.0,
+        "Run": 340.0,
+        "Gym": 210.0
+      },
+      "hours_total": 20.78,
+      "low": 2990,
+      "central": 3011,
+      "high": 3023
+    },
+    {
+      "week_start": "2027-02-15",
+      "eval_date": "2027-02-17",
+      "minutes": {
+        "Swim": 175.0,
+        "Bike": 407.0,
+        "Run": 285.0,
+        "Gym": 210.0
+      },
+      "hours_total": 17.95,
+      "low": 2801,
+      "central": 2821,
+      "high": 2833
+    },
+    {
+      "week_start": "2027-02-22",
+      "eval_date": "2027-02-24",
+      "minutes": {
+        "Swim": 190.0,
+        "Bike": 568.0,
+        "Run": 375.0,
+        "Gym": 210.0
+      },
+      "hours_total": 22.38,
+      "low": 3100,
+      "central": 3131,
+      "high": 3150
+    },
+    {
+      "week_start": "2027-03-01",
+      "eval_date": "2027-03-03",
+      "minutes": {
+        "Swim": 175.0,
+        "Bike": 483.0,
+        "Run": 340.0,
+        "Gym": 210.0
+      },
+      "hours_total": 20.13,
+      "low": 2957,
+      "central": 2987,
+      "high": 3006
+    },
+    {
+      "week_start": "2027-03-08",
+      "eval_date": "2027-03-10",
+      "minutes": {
+        "Swim": 120.0,
+        "Bike": 345.0,
+        "Run": 325.0,
+        "Gym": 150.0
+      },
+      "hours_total": 15.67,
+      "low": 2709,
+      "central": 2738,
+      "high": 2756
+    },
+    {
+      "week_start": "2027-03-15",
+      "eval_date": "2027-03-17",
+      "minutes": {
+        "Swim": 175.0,
+        "Bike": 584.0,
+        "Run": 315.0,
+        "Gym": 210.0
+      },
+      "hours_total": 21.4,
+      "low": 3027,
+      "central": 3067,
+      "high": 3092
+    },
+    {
+      "week_start": "2027-03-22",
+      "eval_date": "2027-03-24",
+      "minutes": {
+        "Swim": 230.0,
+        "Bike": 591.0,
+        "Run": 375.0,
+        "Gym": 210.0
+      },
+      "hours_total": 23.43,
+      "low": 3181,
+      "central": 3230,
+      "high": 3260
+    },
+    {
+      "week_start": "2027-03-29",
+      "eval_date": "2027-03-31",
+      "minutes": {
+        "Swim": 190.0,
+        "Bike": 526.0,
+        "Run": 375.0,
+        "Gym": 210.0
+      },
+      "hours_total": 21.68,
+      "low": 3078,
+      "central": 3128,
+      "high": 3159
+    },
+    {
+      "week_start": "2027-04-05",
+      "eval_date": "2027-04-07",
+      "minutes": {
+        "Swim": 190.0,
+        "Bike": 527.0,
+        "Run": 280.0,
+        "Gym": 210.0
+      },
+      "hours_total": 20.12,
+      "low": 2949,
+      "central": 2996,
+      "high": 3025
+    },
+    {
+      "week_start": "2027-04-12",
+      "eval_date": "2027-04-14",
+      "minutes": {
+        "Swim": 190.0,
+        "Bike": 577.0,
+        "Run": 340.0,
+        "Gym": 210.0
+      },
+      "hours_total": 21.95,
+      "low": 3086,
+      "central": 3144,
+      "high": 3181
+    },
+    {
+      "week_start": "2027-04-19",
+      "eval_date": "2027-04-21",
+      "minutes": {
+        "Swim": 206.0,
+        "Bike": 641.0,
+        "Run": 355.0,
+        "Gym": 210.0
+      },
+      "hours_total": 23.53,
+      "low": 3192,
+      "central": 3259,
+      "high": 3301
+    },
+    {
+      "week_start": "2027-04-26",
+      "eval_date": "2027-04-28",
+      "minutes": {
+        "Swim": 120.0,
+        "Bike": 687.0,
+        "Run": 375.0,
+        "Gym": 210.0
+      },
+      "hours_total": 23.2,
+      "low": 3177,
+      "central": 3251,
+      "high": 3298
+    },
+    {
+      "week_start": "2027-05-03",
+      "eval_date": "2027-05-05",
+      "minutes": {
+        "Swim": 196.0,
+        "Bike": 545.0,
+        "Run": 280.0,
+        "Gym": 180.0
+      },
+      "hours_total": 20.02,
+      "low": 2969,
+      "central": 3031,
+      "high": 3071
+    },
+    {
+      "week_start": "2027-05-10",
+      "eval_date": "2027-05-12",
+      "minutes": {
+        "Swim": 120.0,
+        "Bike": 265.0,
+        "Run": 350.0,
+        "Gym": 210.0
+      },
+      "hours_total": 15.75,
+      "low": 2727,
+      "central": 2783,
+      "high": 2819
+    },
+    {
+      "week_start": "2027-05-17",
+      "eval_date": "2027-05-19",
+      "minutes": {
+        "Swim": 120.0,
+        "Bike": 90.0,
+        "Run": 280.0,
+        "Gym": 60.0
+      },
+      "hours_total": 9.17,
+      "low": 2364,
+      "central": 2404,
+      "high": 2431
+    },
+    {
+      "week_start": "2027-05-24",
+      "eval_date": "2027-05-26",
+      "minutes": {
+        "Swim": 150.0,
+        "Bike": 297.0,
+        "Run": 275.0,
+        "Gym": 120.0
+      },
+      "hours_total": 14.03,
+      "low": 2636,
+      "central": 2692,
+      "high": 2729
+    },
+    {
+      "week_start": "2027-05-31",
+      "eval_date": "2027-06-02",
+      "minutes": {
+        "Swim": 126.0,
+        "Bike": 365.0,
+        "Run": 295.0,
+        "Gym": 0.0
+      },
+      "hours_total": 13.1,
+      "low": 2638,
+      "central": 2705,
+      "high": 2748
+    },
+    {
+      "week_start": "2027-06-07",
+      "eval_date": "2027-06-09",
+      "minutes": {
+        "Swim": 111.0,
+        "Bike": 181.0,
+        "Run": 130.0,
+        "Gym": 0.0
+      },
+      "hours_total": 7.03,
+      "low": 2198,
+      "central": 2231,
+      "high": 2252
+    },
+    {
+      "week_start": "2027-06-14",
+      "eval_date": "2027-06-16",
+      "minutes": {
+        "Swim": 147.0,
+        "Bike": 293.0,
+        "Run": 280.0,
+        "Gym": 0.0
+      },
+      "hours_total": 12.0,
+      "low": 2570,
+      "central": 2633,
+      "high": 2675
+    },
+    {
+      "week_start": "2027-06-21",
+      "eval_date": "2027-06-23",
+      "minutes": {
+        "Swim": 147.0,
+        "Bike": 342.0,
+        "Run": 295.0,
+        "Gym": 0.0
+      },
+      "hours_total": 13.07,
+      "low": 2642,
+      "central": 2713,
+      "high": 2759
+    },
+    {
+      "week_start": "2027-06-28",
+      "eval_date": "2027-06-30",
+      "minutes": {
+        "Swim": 203.0,
+        "Bike": 364.0,
+        "Run": 370.0,
+        "Gym": 0.0
+      },
+      "hours_total": 15.62,
+      "low": 2837,
+      "central": 2923,
+      "high": 2980
+    },
+    {
+      "week_start": "2027-07-05",
+      "eval_date": "2027-07-07",
+      "minutes": {
+        "Swim": 203.0,
+        "Bike": 387.0,
+        "Run": 380.0,
+        "Gym": 0.0
+      },
+      "hours_total": 16.17,
+      "low": 2876,
+      "central": 2967,
+      "high": 3027
+    },
+    {
+      "week_start": "2027-07-12",
+      "eval_date": "2027-07-14",
+      "minutes": {
+        "Swim": 203.0,
+        "Bike": 393.0,
+        "Run": 390.0,
+        "Gym": 0.0
+      },
+      "hours_total": 16.43,
+      "low": 2899,
+      "central": 2993,
+      "high": 3056
+    },
+    {
+      "week_start": "2027-07-19",
+      "eval_date": "2027-07-21",
+      "minutes": {
+        "Swim": 151.0,
+        "Bike": 393.0,
+        "Run": 300.0,
+        "Gym": 0.0
+      },
+      "hours_total": 14.07,
+      "low": 2711,
+      "central": 2792,
+      "high": 2846
+    },
+    {
+      "week_start": "2027-07-26",
+      "eval_date": "2027-07-28",
+      "minutes": {
+        "Swim": 203.0,
+        "Bike": 393.0,
+        "Run": 395.0,
+        "Gym": 0.0
+      },
+      "hours_total": 16.52,
+      "low": 2909,
+      "central": 3008,
+      "high": 3073
+    },
+    {
+      "week_start": "2027-08-02",
+      "eval_date": "2027-08-04",
+      "minutes": {
+        "Swim": 203.0,
+        "Bike": 393.0,
+        "Run": 406.0,
+        "Gym": 0.0
+      },
+      "hours_total": 16.7,
+      "low": 2927,
+      "central": 3029,
+      "high": 3097
+    },
+    {
+      "week_start": "2027-08-09",
+      "eval_date": "2027-08-11",
+      "minutes": {
+        "Swim": 203.0,
+        "Bike": 393.0,
+        "Run": 410.0,
+        "Gym": 0.0
+      },
+      "hours_total": 16.77,
+      "low": 2934,
+      "central": 3039,
+      "high": 3108
+    },
+    {
+      "week_start": "2027-08-16",
+      "eval_date": "2027-08-18",
+      "minutes": {
+        "Swim": 151.0,
+        "Bike": 393.0,
+        "Run": 310.0,
+        "Gym": 0.0
+      },
+      "hours_total": 14.23,
+      "low": 2731,
+      "central": 2820,
+      "high": 2879
+    },
+    {
+      "week_start": "2027-08-23",
+      "eval_date": "2027-08-25",
+      "minutes": {
+        "Swim": 203.0,
+        "Bike": 393.0,
+        "Run": 415.0,
+        "Gym": 0.0
+      },
+      "hours_total": 16.85,
+      "low": 2944,
+      "central": 3053,
+      "high": 3127
+    },
+    {
+      "week_start": "2027-08-30",
+      "eval_date": "2027-09-01",
+      "minutes": {
+        "Swim": 203.0,
+        "Bike": 393.0,
+        "Run": 420.0,
+        "Gym": 0.0
+      },
+      "hours_total": 16.93,
+      "low": 2953,
+      "central": 3065,
+      "high": 3140
+    },
+    {
+      "week_start": "2027-09-06",
+      "eval_date": "2027-09-08",
+      "minutes": {
+        "Swim": 203.0,
+        "Bike": 393.0,
+        "Run": 430.0,
+        "Gym": 0.0
+      },
+      "hours_total": 17.1,
+      "low": 2970,
+      "central": 3085,
+      "high": 3163
+    },
+    {
+      "week_start": "2027-09-13",
+      "eval_date": "2027-09-15",
+      "minutes": {
+        "Swim": 151.0,
+        "Bike": 393.0,
+        "Run": 320.0,
+        "Gym": 0.0
+      },
+      "hours_total": 14.4,
+      "low": 2751,
+      "central": 2848,
+      "high": 2912
+    },
+    {
+      "week_start": "2027-09-20",
+      "eval_date": "2027-09-22",
+      "minutes": {
+        "Swim": 203.0,
+        "Bike": 393.0,
+        "Run": 430.0,
+        "Gym": 0.0
+      },
+      "hours_total": 17.1,
+      "low": 2973,
+      "central": 3092,
+      "high": 3172
+    },
+    {
+      "week_start": "2027-09-27",
+      "eval_date": "2027-09-29",
+      "minutes": {
+        "Swim": 203.0,
+        "Bike": 393.0,
+        "Run": 440.0,
+        "Gym": 0.0
+      },
+      "hours_total": 17.27,
+      "low": 2989,
+      "central": 3112,
+      "high": 3195
+    },
+    {
+      "week_start": "2027-10-04",
+      "eval_date": "2027-10-06",
+      "minutes": {
+        "Swim": 203.0,
+        "Bike": 393.0,
+        "Run": 445.0,
+        "Gym": 0.0
+      },
+      "hours_total": 17.35,
+      "low": 2998,
+      "central": 3124,
+      "high": 3209
+    },
+    {
+      "week_start": "2027-10-11",
+      "eval_date": "2027-10-13",
+      "minutes": {
+        "Swim": 151.0,
+        "Bike": 393.0,
+        "Run": 330.0,
+        "Gym": 0.0
+      },
+      "hours_total": 14.57,
+      "low": 2771,
+      "central": 2876,
+      "high": 2946
+    },
+    {
+      "week_start": "2027-10-18",
+      "eval_date": "2027-10-20",
+      "minutes": {
+        "Swim": 203.0,
+        "Bike": 393.0,
+        "Run": 450.0,
+        "Gym": 0.0
+      },
+      "hours_total": 17.43,
+      "low": 3009,
+      "central": 3139,
+      "high": 3228
+    },
+    {
+      "week_start": "2027-10-25",
+      "eval_date": "2027-10-27",
+      "minutes": {
+        "Swim": 203.0,
+        "Bike": 393.0,
+        "Run": 455.0,
+        "Gym": 0.0
+      },
+      "hours_total": 17.52,
+      "low": 3018,
+      "central": 3151,
+      "high": 3242
+    },
+    {
+      "week_start": "2027-11-01",
+      "eval_date": "2027-11-03",
+      "minutes": {
+        "Swim": 203.0,
+        "Bike": 393.0,
+        "Run": 460.0,
+        "Gym": 0.0
+      },
+      "hours_total": 17.6,
+      "low": 3027,
+      "central": 3163,
+      "high": 3257
+    },
+    {
+      "week_start": "2027-11-08",
+      "eval_date": "2027-11-10",
+      "minutes": {
+        "Swim": 151.0,
+        "Bike": 393.0,
+        "Run": 340.0,
+        "Gym": 0.0
+      },
+      "hours_total": 14.73,
+      "low": 2791,
+      "central": 2905,
+      "high": 2982
+    },
+    {
+      "week_start": "2027-11-15",
+      "eval_date": "2027-11-17",
+      "minutes": {
+        "Swim": 203.0,
+        "Bike": 393.0,
+        "Run": 460.0,
+        "Gym": 0.0
+      },
+      "hours_total": 17.6,
+      "low": 3030,
+      "central": 3171,
+      "high": 3267
+    },
+    {
+      "week_start": "2027-11-22",
+      "eval_date": "2027-11-24",
+      "minutes": {
+        "Swim": 203.0,
+        "Bike": 393.0,
+        "Run": 430.0,
+        "Gym": 0.0
+      },
+      "hours_total": 17.1,
+      "low": 2987,
+      "central": 3124,
+      "high": 3218
+    },
+    {
+      "week_start": "2027-11-29",
+      "eval_date": "2027-12-01",
+      "minutes": {
+        "Swim": 203.0,
+        "Bike": 393.0,
+        "Run": 495.0,
+        "Gym": 0.0
+      },
+      "hours_total": 18.18,
+      "low": 3086,
+      "central": 3238,
+      "high": 3342
+    },
+    {
+      "week_start": "2027-12-06",
+      "eval_date": "2027-12-08",
+      "minutes": {
+        "Swim": 151.0,
+        "Bike": 337.0,
+        "Run": 345.0,
+        "Gym": 0.0
+      },
+      "hours_total": 13.88,
+      "low": 2745,
+      "central": 2860,
+      "high": 2939
+    },
+    {
+      "week_start": "2027-12-13",
+      "eval_date": "2027-12-15",
+      "minutes": {
+        "Swim": 151.0,
+        "Bike": 196.0,
+        "Run": 315.0,
+        "Gym": 0.0
+      },
+      "hours_total": 11.03,
+      "low": 2553,
+      "central": 2647,
+      "high": 2713
+    },
+    {
+      "week_start": "2027-12-20",
+      "eval_date": "2027-12-22",
+      "minutes": {
+        "Swim": 136.0,
+        "Bike": 150.0,
+        "Run": 380.0,
+        "Gym": 0.0
+      },
+      "hours_total": 11.1,
+      "low": 2586,
+      "central": 2689,
+      "high": 2762
+    },
+    {
+      "week_start": "2027-12-27",
+      "eval_date": "2027-12-29",
+      "minutes": {
+        "Swim": 136.0,
+        "Bike": 150.0,
+        "Run": 380.0,
+        "Gym": 0.0
+      },
+      "hours_total": 11.1,
+      "low": 2587,
+      "central": 2691,
+      "high": 2766
+    }
+  ],
+  "assumptions": [
+    "Total daily burn = a constant non-training baseline plus calories from planned Swim, Bike, Run and Gym sessions.",
+    "The baseline is set so the week of 28 Dec 2026 \u2013 3 Jan 2027 averages about 3,000 kcal/day, matching Simon's current MacroFactor average.",
+    "Body mass is held constant. Training calories use planned minutes from data/sessions.csv through the written plan end on 26 Dec 2027.",
+    "The CSV includes post-Durban recovery and the marathon build, so those planned minutes are used. After 26 Dec 2027 the last planned week's minutes are held through 1 Jan 2028.",
+    "Fitness gains are conservative and assume the same heart-rate zones: run easy pace 8:00/km now, 6:45/km by 6 Jun 2027 and 6:15/km by end 2027; bike Z2 110 W now, +15% by Durban and +25% by end 2027; swim 450 kcal/h now, +10% by end 2027; gym 250 kcal/h throughout.",
+    "Run cost is about 1 kcal per kg per km. Bike cost is average watts \u00d7 3.6 kcal/h.",
+    "The band uses the same weekly volume with slower (half) or slightly faster (1.3\u00d7) fitness gains than the central path.",
+    "Figures are weekly averages, so a single long day does not spike the line. This is a planning estimate, not a lab measurement."
+  ],
+  "chart_note": "Weekly-average total daily burn from 30 Dec 2026 to 1 Jan 2028. The line starts at about 3,000 kcal/day and then follows planned training hours plus conservative fitness gains at the same heart-rate zones. Body mass is held constant. The shaded band is slower versus slightly faster fitness gains. Durban week is a taper week, so burn dips even though fitness is higher. On these conservative assumptions the weekly average stays in the low-to-mid 3,000s rather than climbing to about 4,000 kcal/day."
+}

@@ -72,6 +72,7 @@
     return h + " h " + String(m).padStart(2, "0");
   }
   function fmtHours(h) { return (Math.round(h * 10) / 10).toFixed(1) + " h"; }
+  function fmtKcal(n) { return Math.round(n).toLocaleString("en-ZA") + " kcal/day"; }
   function timeStrToMin(t) { // "h:mm" -> minutes
     var p = String(t).split(":");
     return (+p[0]) * 60 + (+p[1] || 0);
@@ -196,7 +197,7 @@
   /* ---------- tabs ---------- */
 
   var TABS = ["overview", "plan", "phases", "races", "predictions"];
-  var chartsDone = { hours: false, weight: false };
+  var chartsDone = { hours: false, weight: false, calories: false };
   function showTab() {
     var tab = (location.hash || "#overview").slice(1).split("?")[0];
     if (TABS.indexOf(tab) < 0) tab = "overview";
@@ -209,6 +210,7 @@
     // Charts are created only once their panel is visible, so the canvas has a real size.
     if (tab === "overview" && !chartsDone.hours) { chartsDone.hours = true; renderHoursChart(); }
     if (tab === "predictions" && !chartsDone.weight) { chartsDone.weight = true; renderWeightChart(); }
+    if (tab === "predictions" && !chartsDone.calories) { chartsDone.calories = true; renderCalorieChart(); }
     window.scrollTo(0, 0);
   }
 
@@ -669,6 +671,8 @@
       '<div class="chart-box"><canvas id="weight-chart"></canvas></div>' +
       (wp.notes ? '<p class="footnote">' + esc(wp.notes) + "</p>" : "") + "</div>";
 
+    h += calorieSectionHTML();
+
     // Primary scenario
     var primKey = null, prim = null;
     Object.keys(P.scenarios).forEach(function (k) { if (P.scenarios[k].is_primary) { primKey = k; prim = P.scenarios[k]; } });
@@ -744,6 +748,164 @@
     return h + "</div>";
   }
 
+  function calorieSectionHTML() {
+    var C = DATA.calories;
+    if (!C) return "";
+    var ck = C.checkpoints || {};
+    function band(p) {
+      if (!p) return "\u2014";
+      if (p.low === p.high) return fmtKcal(p.central);
+      return fmtKcal(p.central) + " (" + Math.round(p.low).toLocaleString("en-ZA") +
+        "\u2013" + Math.round(p.high).toLocaleString("en-ZA") + ")";
+    }
+    var h = '<div class="card chart-card"><h2>Estimated daily calorie burn</h2>' +
+      '<p class="muted">Weekly-average total daily energy expenditure from ' +
+      fmtDate(C.chart_start) + " to " + fmtDate(C.chart_end) +
+      ". This week is anchored at about " + Math.round(C.anchor.kcal_per_day).toLocaleString("en-ZA") +
+      " kcal/day.</p>" +
+      '<div class="card-grid calorie-checkpoints">' +
+      '<div class="stat-card"><div class="k">This week</div><div class="v">' + band(ck.today) +
+      '</div><div class="s">Week of ' + fmtDate(ck.today.week_start) + "</div></div>" +
+      '<div class="stat-card"><div class="k">Durban 70.3 week</div><div class="v">' + band(ck.durban_week) +
+      '</div><div class="s">Race Sun 6 Jun 2027 \u00b7 taper week</div></div>' +
+      '<div class="stat-card"><div class="k">End of 2027</div><div class="v">' + band(ck.end_2027) +
+      '</div><div class="s">Week of ' + fmtDate(ck.end_2027.week_start) + "</div></div>" +
+      "</div>" +
+      '<div class="chart-box tall"><canvas id="calorie-chart"></canvas></div>' +
+      '<p class="footnote">' + esc(C.chart_note) + "</p>" +
+      (C.assumptions && C.assumptions.length
+        ? '<details><summary><strong>How this calorie estimate works</strong></summary><ul class="honesty">' +
+          C.assumptions.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") +
+          "</ul></details>"
+        : "") +
+      "</div>";
+    return h;
+  }
+
+  function renderCalorieChart() {
+    if (typeof Chart === "undefined" || !DATA.calories) return;
+    var C = DATA.calories;
+    var weeks = C.weeks || [];
+    if (!weeks.length) return;
+    var labels = weeks.map(function (w) {
+      return fmtDate(w.week_start, { noYear: true }) + " '" + w.week_start.slice(2, 4);
+    });
+    var markerIndex = {};
+    (C.markers || []).forEach(function (m) {
+      for (var i = 0; i < weeks.length; i++) {
+        if (weeks[i].week_start === m.week_start) markerIndex[m.id] = { i: i, label: m.label };
+      }
+    });
+
+    var markerPlugin = {
+      id: "calorieMarkers",
+      afterDraw: function (chart) {
+        var x = chart.scales.x, area = chart.chartArea, ctx = chart.ctx;
+        if (!x || !area) return;
+        ctx.save();
+        Object.keys(markerIndex).forEach(function (id) {
+          var m = markerIndex[id];
+          var px = x.getPixelForValue(m.i);
+          ctx.beginPath();
+          ctx.setLineDash(id === "today" ? [] : [5, 4]);
+          ctx.strokeStyle = id === "today" ? "#1d2733" : "#c05a1f";
+          ctx.lineWidth = 1.25;
+          ctx.moveTo(px, area.top);
+          ctx.lineTo(px, area.bottom);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = id === "today" ? "#1d2733" : "#c05a1f";
+          ctx.font = "11px sans-serif";
+          ctx.textAlign = px > (area.left + area.right) / 2 ? "right" : "left";
+          ctx.fillText(m.label, px + (ctx.textAlign === "left" ? 4 : -4), area.top + 12);
+        });
+        ctx.restore();
+      }
+    };
+
+    new Chart(document.getElementById("calorie-chart"), {
+      type: "line",
+      data: {
+        labels: labels,
+        datasets: [
+          {
+            label: "Low",
+            data: weeks.map(function (w) { return w.low; }),
+            borderColor: "transparent",
+            backgroundColor: "transparent",
+            pointRadius: 0,
+            borderWidth: 0,
+            fill: false,
+            tension: 0.15
+          },
+          {
+            label: "Conservative band",
+            data: weeks.map(function (w) { return w.high; }),
+            borderColor: "transparent",
+            backgroundColor: "rgba(36, 69, 95, 0.16)",
+            pointRadius: 0,
+            borderWidth: 0,
+            fill: "-1",
+            tension: 0.15
+          },
+          {
+            label: "Central estimate",
+            data: weeks.map(function (w) { return w.central; }),
+            borderColor: "#24455f",
+            backgroundColor: "#24455f",
+            pointRadius: weeks.map(function (w, i) {
+              return (markerIndex.today && markerIndex.today.i === i) ||
+                (markerIndex.durban && markerIndex.durban.i === i) ? 4 : 0;
+            }),
+            pointHoverRadius: 4,
+            borderWidth: 2,
+            fill: false,
+            tension: 0.15
+          }
+        ]
+      },
+      plugins: [markerPlugin],
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        scales: {
+          x: { ticks: { maxRotation: 60, autoSkip: true, maxTicksLimit: 16, font: { size: 10 } }, grid: { display: false } },
+          y: { title: { display: true, text: "kcal/day" }, suggestedMin: 2000, suggestedMax: 3600 }
+        },
+        plugins: {
+          legend: {
+            position: "bottom",
+            labels: {
+              boxWidth: 12,
+              filter: function (item) { return item.text !== "Low"; }
+            }
+          },
+          tooltip: {
+            callbacks: {
+              title: function (items) {
+                var w = weeks[items[0].dataIndex];
+                return "Week of " + fmtDate(w.week_start);
+              },
+              label: function (item) {
+                if (item.dataset.label === "Low") return null;
+                var w = weeks[item.dataIndex];
+                if (item.dataset.label === "Conservative band") {
+                  return "Band " + w.low.toLocaleString("en-ZA") + "\u2013" + w.high.toLocaleString("en-ZA") + " kcal/day";
+                }
+                return "Central " + w.central.toLocaleString("en-ZA") + " kcal/day";
+              },
+              footer: function (items) {
+                var w = weeks[items[0].dataIndex];
+                return fmtHours(w.hours_total) + " planned";
+              }
+            }
+          }
+        }
+      }
+    });
+  }
+
   function renderWeightChart() {
     if (typeof Chart === "undefined") return;
     var wp = DATA.predictions.weight_plan;
@@ -801,13 +963,15 @@
     fetchText("data/sessions.csv"),
     fetchJSON("data/phases.json"),
     fetchJSON("data/races.json"),
-    fetchJSON("data/predictions.json")
+    fetchJSON("data/predictions.json"),
+    fetchJSON("data/calorie_projection.json")
   ]).then(function (res) {
     DATA.site = res[0];
     DATA.sessions = parseCSV(res[1]);
     DATA.phases = res[2];
     DATA.races = res[3];
     DATA.predictions = res[4];
+    DATA.calories = res[5];
 
     state.todayISO = todayInJohannesburg();
     buildIndexes();
