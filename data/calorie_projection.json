@@ -11,7 +11,7 @@
     "kcal_per_day": 3000,
     "source": "MacroFactor current average daily intake/expenditure, treated as current average total daily burn"
   },
-  "baseline_kcal_per_day": 1697,
+  "baseline_kcal_per_day": 1703,
   "markers": [
     {
       "id": "today",
@@ -32,20 +32,20 @@
       "low": 3000,
       "central": 3000,
       "high": 3000,
-      "hours_total": 21.15
+      "hours_total": 20.98
     },
     "durban_week": {
       "week_start": "2027-05-31",
-      "low": 2448,
-      "central": 2511,
-      "high": 2552,
+      "low": 2453,
+      "central": 2516,
+      "high": 2558,
       "hours_total": 13.1
     },
     "end_2027": {
       "week_start": "2027-12-27",
-      "low": 2109,
-      "central": 2197,
-      "high": 2260,
+      "low": 2113,
+      "central": 2202,
+      "high": 2264,
       "hours_total": 11.1
     }
   },
@@ -57,9 +57,9 @@
         "Swim": 190.0,
         "Bike": 494.0,
         "Run": 375.0,
-        "Gym": 210.0
+        "Gym": 200.0
       },
-      "hours_total": 21.15,
+      "hours_total": 20.98,
       "low": 3000,
       "central": 3000,
       "high": 3000
@@ -71,9 +71,9 @@
         "Swim": 190.0,
         "Bike": 434.0,
         "Run": 375.0,
-        "Gym": 210.0
+        "Gym": 200.0
       },
-      "hours_total": 20.15,
+      "hours_total": 19.98,
       "low": 2938,
       "central": 2941,
       "high": 2943
@@ -85,10 +85,10 @@
         "Swim": 222.0,
         "Bike": 445.0,
         "Run": 340.0,
-        "Gym": 210.0
+        "Gym": 200.0
       },
-      "hours_total": 20.28,
-      "low": 2930,
+      "hours_total": 20.12,
+      "low": 2929,
       "central": 2936,
       "high": 2940
     },
@@ -99,9 +99,9 @@
         "Swim": 190.0,
         "Bike": 450.0,
         "Run": 285.0,
-        "Gym": 210.0
+        "Gym": 200.0
       },
-      "hours_total": 18.92,
+      "hours_total": 18.75,
       "low": 2820,
       "central": 2829,
       "high": 2834
@@ -113,11 +113,11 @@
         "Swim": 168.0,
         "Bike": 513.0,
         "Run": 338.0,
-        "Gym": 150.0
+        "Gym": 140.0
       },
-      "hours_total": 19.48,
+      "hours_total": 19.32,
       "low": 2887,
-      "central": 2901,
+      "central": 2900,
       "high": 2909
     },
     {
@@ -127,9 +127,9 @@
         "Swim": 190.0,
         "Bike": 521.0,
         "Run": 375.0,
-        "Gym": 210.0
+        "Gym": 200.0
       },
-      "hours_total": 21.6,
+      "hours_total": 21.43,
       "low": 2999,
       "central": 3017,
       "high": 3028
@@ -141,9 +141,9 @@
         "Swim": 230.0,
         "Bike": 467.0,
         "Run": 340.0,
-        "Gym": 210.0
+        "Gym": 200.0
       },
-      "hours_total": 20.78,
+      "hours_total": 20.62,
       "low": 2937,
       "central": 2957,
       "high": 2970
@@ -155,9 +155,9 @@
         "Swim": 175.0,
         "Bike": 407.0,
         "Run": 285.0,
-        "Gym": 210.0
+        "Gym": 200.0
       },
-      "hours_total": 17.95,
+      "hours_total": 17.78,
       "low": 2740,
       "central": 2760,
       "high": 2772
@@ -169,12 +169,12 @@
         "Swim": 190.0,
         "Bike": 568.0,
         "Run": 375.0,
-        "Gym": 210.0
+        "Gym": 200.0
       },
-      "hours_total": 22.38,
+      "hours_total": 22.22,
       "low": 3028,
       "central": 3059,
-      "high": 3078
+      "high": 3077
     },
     {
       "week_start": "2027-03-01",
@@ -183,9 +183,9 @@
         "Swim": 175.0,
         "Bike": 483.0,
         "Run": 340.0,
-        "Gym": 210.0
+        "Gym": 200.0
       },
-      "hours_total": 20.13,
+      "hours_total": 19.97,
       "low": 2877,
       "central": 2907,
       "high": 2926
@@ -197,12 +197,12 @@
         "Swim": 120.0,
         "Bike": 345.0,
         "Run": 325.0,
-        "Gym": 150.0
+        "Gym": 140.0
       },
-      "hours_total": 15.67,
-      "low": 2622,
+      "hours_total": 15.5,
+      "low": 2621,
       "central": 2650,
-      "high": 2668
+      "high": 2667
     },
     {
       "week_start": "2027-03-15",
@@ -211,11 +211,11 @@
         "Swim": 175.0,
         "Bike": 584.0,
         "Run": 315.0,
-        "Gym": 210.0
+        "Gym": 200.0
       },
-      "hours_total": 21.4,
+      "hours_total": 21.23,
       "low": 2931,
-      "central": 2971,
+      "central": 2970,
       "high": 2995
     },
     {
@@ -225,9 +225,9 @@
         "Swim": 230.0,
         "Bike": 591.0,
         "Run": 375.0,
-        "Gym": 210.0
+        "Gym": 200.0
       },
-      "hours_total": 23.43,
+      "hours_total": 23.27,
       "low": 3073,
       "central": 3121,
       "high": 3151
@@ -239,11 +239,11 @@
         "Swim": 190.0,
         "Bike": 526.0,
         "Run": 375.0,
-        "Gym": 210.0
+        "Gym": 200.0
       },
-      "hours_total": 21.68,
-      "low": 2961,
-      "central": 3010,
+      "hours_total": 21.52,
+      "low": 2960,
+      "central": 3009,
       "high": 3040
     },
     {
@@ -253,11 +253,11 @@
         "Swim": 190.0,
         "Bike": 527.0,
         "Run": 280.0,
-        "Gym": 210.0
+        "Gym": 200.0
       },
-      "hours_total": 20.12,
-      "low": 2829,
-      "central": 2875,
+      "hours_total": 19.95,
+      "low": 2828,
+      "central": 2874,
       "high": 2903
     },
     {
@@ -267,9 +267,9 @@
         "Swim": 190.0,
         "Bike": 577.0,
         "Run": 340.0,
-        "Gym": 210.0
+        "Gym": 200.0
       },
-      "hours_total": 21.95,
+      "hours_total": 21.78,
       "low": 2953,
       "central": 3010,
       "high": 3045
@@ -281,12 +281,12 @@
         "Swim": 206.0,
         "Bike": 641.0,
         "Run": 355.0,
-        "Gym": 210.0
+        "Gym": 200.0
       },
-      "hours_total": 23.53,
+      "hours_total": 23.37,
       "low": 3049,
-      "central": 3115,
-      "high": 3156
+      "central": 3114,
+      "high": 3155
     },
     {
       "week_start": "2027-04-26",
@@ -295,11 +295,11 @@
         "Swim": 120.0,
         "Bike": 687.0,
         "Run": 375.0,
-        "Gym": 210.0
+        "Gym": 200.0
       },
-      "hours_total": 23.2,
+      "hours_total": 23.03,
       "low": 3023,
-      "central": 3096,
+      "central": 3095,
       "high": 3141
     },
     {
@@ -309,12 +309,12 @@
         "Swim": 196.0,
         "Bike": 545.0,
         "Run": 280.0,
-        "Gym": 180.0
+        "Gym": 170.0
       },
-      "hours_total": 20.02,
+      "hours_total": 19.85,
       "low": 2814,
       "central": 2875,
-      "high": 2914
+      "high": 2913
     },
     {
       "week_start": "2027-05-10",
@@ -323,12 +323,12 @@
         "Swim": 120.0,
         "Bike": 265.0,
         "Run": 350.0,
-        "Gym": 210.0
+        "Gym": 200.0
       },
-      "hours_total": 15.75,
+      "hours_total": 15.58,
       "low": 2557,
-      "central": 2611,
-      "high": 2646
+      "central": 2610,
+      "high": 2645
     },
     {
       "week_start": "2027-05-17",
@@ -337,10 +337,10 @@
         "Swim": 120.0,
         "Bike": 90.0,
         "Run": 280.0,
-        "Gym": 60.0
+        "Gym": 50.0
       },
-      "hours_total": 9.17,
-      "low": 2192,
+      "hours_total": 9.0,
+      "low": 2191,
       "central": 2230,
       "high": 2255
     },
@@ -351,12 +351,12 @@
         "Swim": 150.0,
         "Bike": 297.0,
         "Run": 275.0,
-        "Gym": 120.0
+        "Gym": 110.0
       },
-      "hours_total": 14.03,
-      "low": 2456,
-      "central": 2510,
-      "high": 2545
+      "hours_total": 13.87,
+      "low": 2455,
+      "central": 2509,
+      "high": 2544
     },
     {
       "week_start": "2027-05-31",
@@ -368,9 +368,9 @@
         "Gym": 0.0
       },
       "hours_total": 13.1,
-      "low": 2448,
-      "central": 2511,
-      "high": 2552
+      "low": 2453,
+      "central": 2516,
+      "high": 2558
     },
     {
       "week_start": "2027-06-07",
@@ -382,9 +382,9 @@
         "Gym": 0.0
       },
       "hours_total": 7.03,
-      "low": 2018,
-      "central": 2049,
-      "high": 2070
+      "low": 2023,
+      "central": 2055,
+      "high": 2075
     },
     {
       "week_start": "2027-06-14",
@@ -396,9 +396,9 @@
         "Gym": 0.0
       },
       "hours_total": 12.0,
-      "low": 2363,
-      "central": 2424,
-      "high": 2463
+      "low": 2369,
+      "central": 2429,
+      "high": 2469
     },
     {
       "week_start": "2027-06-21",
@@ -410,9 +410,9 @@
         "Gym": 0.0
       },
       "hours_total": 13.07,
-      "low": 2426,
-      "central": 2493,
-      "high": 2536
+      "low": 2431,
+      "central": 2498,
+      "high": 2542
     },
     {
       "week_start": "2027-06-28",
@@ -424,9 +424,9 @@
         "Gym": 0.0
       },
       "hours_total": 15.62,
-      "low": 2601,
-      "central": 2682,
-      "high": 2735
+      "low": 2607,
+      "central": 2687,
+      "high": 2741
     },
     {
       "week_start": "2027-07-05",
@@ -438,9 +438,9 @@
         "Gym": 0.0
       },
       "hours_total": 16.17,
-      "low": 2630,
-      "central": 2716,
-      "high": 2772
+      "low": 2635,
+      "central": 2721,
+      "high": 2777
     },
     {
       "week_start": "2027-07-12",
@@ -452,9 +452,9 @@
         "Gym": 0.0
       },
       "hours_total": 16.43,
-      "low": 2642,
-      "central": 2730,
-      "high": 2789
+      "low": 2647,
+      "central": 2736,
+      "high": 2794
     },
     {
       "week_start": "2027-07-19",
@@ -466,9 +466,9 @@
         "Gym": 0.0
       },
       "hours_total": 14.07,
-      "low": 2459,
-      "central": 2535,
-      "high": 2585
+      "low": 2464,
+      "central": 2540,
+      "high": 2591
     },
     {
       "week_start": "2027-07-26",
@@ -480,9 +480,9 @@
         "Gym": 0.0
       },
       "hours_total": 16.52,
-      "low": 2633,
-      "central": 2725,
-      "high": 2786
+      "low": 2638,
+      "central": 2730,
+      "high": 2791
     },
     {
       "week_start": "2027-08-02",
@@ -494,9 +494,9 @@
         "Gym": 0.0
       },
       "hours_total": 16.7,
-      "low": 2639,
-      "central": 2734,
-      "high": 2797
+      "low": 2644,
+      "central": 2739,
+      "high": 2802
     },
     {
       "week_start": "2027-08-09",
@@ -508,9 +508,9 @@
         "Gym": 0.0
       },
       "hours_total": 16.77,
-      "low": 2636,
-      "central": 2733,
-      "high": 2798
+      "low": 2642,
+      "central": 2739,
+      "high": 2803
     },
     {
       "week_start": "2027-08-16",
@@ -522,9 +522,9 @@
         "Gym": 0.0
       },
       "hours_total": 14.23,
-      "low": 2442,
-      "central": 2525,
-      "high": 2579
+      "low": 2447,
+      "central": 2530,
+      "high": 2584
     },
     {
       "week_start": "2027-08-23",
@@ -536,9 +536,9 @@
         "Gym": 0.0
       },
       "hours_total": 16.85,
-      "low": 2627,
-      "central": 2728,
-      "high": 2795
+      "low": 2632,
+      "central": 2733,
+      "high": 2800
     },
     {
       "week_start": "2027-08-30",
@@ -550,9 +550,9 @@
         "Gym": 0.0
       },
       "hours_total": 16.93,
-      "low": 2625,
-      "central": 2728,
-      "high": 2797
+      "low": 2631,
+      "central": 2733,
+      "high": 2802
     },
     {
       "week_start": "2027-09-06",
@@ -564,9 +564,9 @@
         "Gym": 0.0
       },
       "hours_total": 17.1,
-      "low": 2630,
-      "central": 2736,
-      "high": 2807
+      "low": 2635,
+      "central": 2741,
+      "high": 2812
     },
     {
       "week_start": "2027-09-13",
@@ -578,9 +578,9 @@
         "Gym": 0.0
       },
       "hours_total": 14.4,
-      "low": 2425,
-      "central": 2514,
-      "high": 2573
+      "low": 2430,
+      "central": 2519,
+      "high": 2578
     },
     {
       "week_start": "2027-09-20",
@@ -592,9 +592,9 @@
         "Gym": 0.0
       },
       "hours_total": 17.1,
-      "low": 2614,
-      "central": 2723,
-      "high": 2796
+      "low": 2619,
+      "central": 2728,
+      "high": 2801
     },
     {
       "week_start": "2027-09-27",
@@ -606,9 +606,9 @@
         "Gym": 0.0
       },
       "hours_total": 17.27,
-      "low": 2619,
-      "central": 2731,
-      "high": 2806
+      "low": 2624,
+      "central": 2736,
+      "high": 2811
     },
     {
       "week_start": "2027-10-04",
@@ -620,9 +620,9 @@
         "Gym": 0.0
       },
       "hours_total": 17.35,
-      "low": 2617,
-      "central": 2731,
-      "high": 2808
+      "low": 2622,
+      "central": 2736,
+      "high": 2813
     },
     {
       "week_start": "2027-10-11",
@@ -634,9 +634,9 @@
         "Gym": 0.0
       },
       "hours_total": 14.57,
-      "low": 2407,
-      "central": 2503,
-      "high": 2566
+      "low": 2412,
+      "central": 2508,
+      "high": 2571
     },
     {
       "week_start": "2027-10-18",
@@ -648,9 +648,9 @@
         "Gym": 0.0
       },
       "hours_total": 17.43,
-      "low": 2607,
-      "central": 2725,
-      "high": 2804
+      "low": 2612,
+      "central": 2730,
+      "high": 2809
     },
     {
       "week_start": "2027-10-25",
@@ -662,9 +662,9 @@
         "Gym": 0.0
       },
       "hours_total": 17.52,
-      "low": 2605,
-      "central": 2725,
-      "high": 2806
+      "low": 2610,
+      "central": 2730,
+      "high": 2811
     },
     {
       "week_start": "2027-11-01",
@@ -676,9 +676,9 @@
         "Gym": 0.0
       },
       "hours_total": 17.6,
-      "low": 2603,
-      "central": 2726,
-      "high": 2808
+      "low": 2608,
+      "central": 2730,
+      "high": 2813
     },
     {
       "week_start": "2027-11-08",
@@ -690,9 +690,9 @@
         "Gym": 0.0
       },
       "hours_total": 14.73,
-      "low": 2389,
-      "central": 2491,
-      "high": 2560
+      "low": 2394,
+      "central": 2496,
+      "high": 2565
     },
     {
       "week_start": "2027-11-15",
@@ -704,9 +704,9 @@
         "Gym": 0.0
       },
       "hours_total": 17.6,
-      "low": 2587,
-      "central": 2712,
-      "high": 2797
+      "low": 2592,
+      "central": 2717,
+      "high": 2802
     },
     {
       "week_start": "2027-11-22",
@@ -718,9 +718,9 @@
         "Gym": 0.0
       },
       "hours_total": 17.1,
-      "low": 2542,
-      "central": 2664,
-      "high": 2746
+      "low": 2547,
+      "central": 2669,
+      "high": 2751
     },
     {
       "week_start": "2027-11-29",
@@ -732,9 +732,9 @@
         "Gym": 0.0
       },
       "hours_total": 18.18,
-      "low": 2613,
-      "central": 2747,
-      "high": 2839
+      "low": 2618,
+      "central": 2752,
+      "high": 2843
     },
     {
       "week_start": "2027-12-06",
@@ -746,9 +746,9 @@
         "Gym": 0.0
       },
       "hours_total": 13.88,
-      "low": 2305,
-      "central": 2407,
-      "high": 2476
+      "low": 2310,
+      "central": 2412,
+      "high": 2481
     },
     {
       "week_start": "2027-12-13",
@@ -760,9 +760,9 @@
         "Gym": 0.0
       },
       "hours_total": 11.03,
-      "low": 2112,
-      "central": 2194,
-      "high": 2250
+      "low": 2117,
+      "central": 2199,
+      "high": 2255
     },
     {
       "week_start": "2027-12-20",
@@ -774,9 +774,9 @@
         "Gym": 0.0
       },
       "hours_total": 11.1,
-      "low": 2117,
-      "central": 2205,
-      "high": 2266
+      "low": 2122,
+      "central": 2209,
+      "high": 2271
     },
     {
       "week_start": "2027-12-27",
@@ -788,9 +788,9 @@
         "Gym": 0.0
       },
       "hours_total": 11.1,
-      "low": 2109,
-      "central": 2197,
-      "high": 2260
+      "low": 2113,
+      "central": 2202,
+      "high": 2264
     }
   ],
   "assumptions": [
