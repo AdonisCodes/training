@@ -871,7 +871,7 @@
         interaction: { mode: "index", intersect: false },
         scales: {
           x: { ticks: { maxRotation: 60, autoSkip: true, maxTicksLimit: 16, font: { size: 10 } }, grid: { display: false } },
-          y: { title: { display: true, text: "kcal/day" }, suggestedMin: 2000, suggestedMax: 3600 }
+          y: { title: { display: true, text: "kcal/day" }, suggestedMin: 1800, suggestedMax: 3400 }
         },
         plugins: {
           legend: {

@@ -28,9 +28,15 @@ PLAN_END = date(2027, 12, 26)
 ANCHOR_WEEK_START = date(2026, 12, 28)  # Mon 28 Dec 2026 – Sun 3 Jan 2027
 ANCHOR_KCAL = 3000  # MacroFactor current average daily intake/expenditure
 
-# --- body ---
-# Held constant. Used only to convert run pace into kcal/h.
-MASS_KG = 75.0
+# --- body mass path ---
+# Linear by week from MASS_START_KG on MASS_START_WEEK to MASS_END_KG on
+# MASS_END_WEEK, then held at MASS_END_KG through the chart end.
+# Run kcal/h and the non-training baseline scale with that week's mass.
+# Bike, swim and gym rates do not.
+MASS_START_KG = 76.0
+MASS_END_KG = 60.0
+MASS_START_WEEK = date(2026, 12, 28)  # week of 28 Dec 2026
+MASS_END_WEEK = date(2027, 12, 27)  # week of 27 Dec 2027
 
 SPORTS = ("Swim", "Bike", "Run", "Gym")
 
@@ -85,8 +91,19 @@ def with_gain(today_v: float, target_v: float, gain: float) -> float:
     return today_v + (target_v - today_v) * gain
 
 
-def fitness(d: date, gain: float) -> dict:
-    """Sport energy rates on date d for a fitness-gain multiplier."""
+def mass_kg(week_start: date) -> float:
+    """Planned body mass for a Monday-start week, linear by week then held."""
+    if week_start <= MASS_START_WEEK:
+        return MASS_START_KG
+    if week_start >= MASS_END_WEEK:
+        return MASS_END_KG
+    n_weeks = (MASS_END_WEEK - MASS_START_WEEK).days / 7.0
+    i = (week_start - MASS_START_WEEK).days / 7.0
+    return MASS_START_KG + (MASS_END_KG - MASS_START_KG) * (i / n_weeks)
+
+
+def fitness(d: date, gain: float, mass: float) -> dict:
+    """Sport energy rates on date d for a fitness-gain multiplier and body mass."""
     d = min(max(d, TODAY), CHART_END)
 
     pace_durban = with_gain(RUN_PACE_TODAY_S, RUN_PACE_DURBAN_S, gain)
@@ -107,7 +124,7 @@ def fitness(d: date, gain: float) -> dict:
     swim = lerp(d, TODAY, date(2027, 12, 31), SWIM_KCAL_H_TODAY, swim_end)
 
     kmh = 3600.0 / pace_s
-    run_kcal_h = MASS_KG * RUN_KCAL_PER_KG_PER_KM * kmh
+    run_kcal_h = mass * RUN_KCAL_PER_KG_PER_KM * kmh
     bike_kcal_h = watts * 3.6
     return {
         "run_pace_s": pace_s,
@@ -171,16 +188,20 @@ def main() -> None:
         w += timedelta(days=7)
 
     # Calibrate non-training baseline so the current week totals ~3,000 kcal/day
-    # at central fitness.
-    anchor_rates = fitness(TODAY, GAIN_CENTRAL)
+    # at central fitness and the starting body mass. Later weeks scale that
+    # baseline in proportion to the week's planned mass.
+    anchor_mass = mass_kg(ANCHOR_WEEK_START)
+    anchor_rates = fitness(TODAY, GAIN_CENTRAL, anchor_mass)
     anchor_train = training_kcal_per_day(volume_by_week[ANCHOR_WEEK_START], anchor_rates)
-    baseline = ANCHOR_KCAL - anchor_train
+    baseline_anchor = ANCHOR_KCAL - anchor_train
 
     weeks_out = []
     w = ANCHOR_WEEK_START
     while w <= last_chart_week:
         eval_d = week_eval_date(w)
         minutes = volume_by_week[w]
+        mass = mass_kg(w)
+        baseline = baseline_anchor * (mass / anchor_mass)
         row = {
             "week_start": iso(w),
             "eval_date": iso(eval_d),
@@ -188,7 +209,7 @@ def main() -> None:
             "hours_total": round(sum(minutes.values()) / 60.0, 2),
         }
         for key, gain in (("low", GAIN_LOW), ("central", GAIN_CENTRAL), ("high", GAIN_HIGH)):
-            rates = fitness(eval_d, gain)
+            rates = fitness(eval_d, gain, mass)
             total = baseline + training_kcal_per_day(minutes, rates)
             row[key] = round_kcal(total)
         # Keep the published anchor week on the 3,000 kcal central line.
@@ -213,7 +234,7 @@ def main() -> None:
     end_week = monday_of(date(2027, 12, 31))
 
     payload = {
-        "updated": iso(TODAY),
+        "updated": "2026-12-31",
         "timezone": "Africa/Johannesburg",
         "unit": "kcal/day",
         "averaging": "weekly",
@@ -225,7 +246,7 @@ def main() -> None:
             "kcal_per_day": ANCHOR_KCAL,
             "source": "MacroFactor current average daily intake/expenditure, treated as current average total daily burn",
         },
-        "baseline_kcal_per_day": round_kcal(baseline),
+        "baseline_kcal_per_day": round_kcal(baseline_anchor),
         "markers": [
             {"id": "today", "date": iso(TODAY), "week_start": iso(ANCHOR_WEEK_START), "label": "Today"},
             {"id": "durban", "date": iso(DURBAN), "week_start": iso(durban_week), "label": "Durban 70.3"},
@@ -237,9 +258,10 @@ def main() -> None:
         },
         "weeks": weeks_out,
         "assumptions": [
-            "Total daily burn = a constant non-training baseline plus calories from planned Swim, Bike, Run and Gym sessions.",
+            "Total daily burn = a non-training baseline plus calories from planned Swim, Bike, Run and Gym sessions.",
             "The baseline is set so the week of 28 Dec 2026 – 3 Jan 2027 averages about 3,000 kcal/day, matching Simon's current MacroFactor average.",
-            "Body mass is held constant. Training calories use planned minutes from data/sessions.csv through the written plan end on 26 Dec 2027.",
+            "Body mass follows a planned gradual decrease through 2027. Run calories and the non-training baseline scale with that week's mass; bike, swim and gym rates do not.",
+            "Training calories use planned minutes from data/sessions.csv through the written plan end on 26 Dec 2027.",
             "The CSV includes post-Durban recovery and the marathon build, so those planned minutes are used. After 26 Dec 2027 the last planned week's minutes are held through 1 Jan 2028.",
             "Fitness gains are conservative and assume the same heart-rate zones: run easy pace 8:00/km now, 6:45/km by 6 Jun 2027 and 6:15/km by end 2027; bike Z2 110 W now, +15% by Durban and +25% by end 2027; swim 450 kcal/h now, +10% by end 2027; gym 250 kcal/h throughout.",
             "Run cost is about 1 kcal per kg per km. Bike cost is average watts × 3.6 kcal/h.",
@@ -249,21 +271,25 @@ def main() -> None:
         "chart_note": (
             "Weekly-average total daily burn from 30 Dec 2026 to 1 Jan 2028. "
             "The line starts at about 3,000 kcal/day and then follows planned training hours plus conservative fitness gains at the same heart-rate zones. "
-            "Body mass is held constant. The shaded band is slower versus slightly faster fitness gains. "
+            "Body mass follows a planned gradual decrease. The shaded band is slower versus slightly faster fitness gains. "
             "Durban week is a taper week, so burn dips even though fitness is higher. "
-            "On these conservative assumptions the weekly average stays in the low-to-mid 3,000s rather than climbing to about 4,000 kcal/day."
+            "On these conservative assumptions the weekly average stays well short of about 4,000 kcal/day."
         ),
     }
 
     OUT_JSON.write_text(json.dumps(payload, indent=2) + "\n")
     c = payload["checkpoints"]
     print(f"Wrote {OUT_JSON.relative_to(ROOT)}")
-    print(f"Baseline {payload['baseline_kcal_per_day']} kcal/day")
+    print(f"Baseline {payload['baseline_kcal_per_day']} kcal/day at start mass")
+    peak = max(weeks_out, key=lambda r: r["central"])
     print(
         "Today {central} ({low}–{high})  Durban week {d[central]} ({d[low]}–{d[high]})  "
         "End 2027 {e[central]} ({e[low]}–{e[high]})".format(
             **c["today"], d=c["durban_week"], e=c["end_2027"]
         )
+    )
+    print(
+        f"Peak build week {peak['week_start']} {peak['central']} ({peak['low']}–{peak['high']})"
     )
 
 
